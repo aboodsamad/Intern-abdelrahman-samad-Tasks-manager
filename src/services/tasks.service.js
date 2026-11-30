@@ -1,6 +1,8 @@
 import { tasks } from "../repo/tasks.js";
+import * as repo from "../repo/tasks.js";
 
-export const getAll = () => tasks;
+
+export const listTasks = () => repo.findAll();
 
 export const taskById = (id) => tasks.find((p) => p.id === id);
 

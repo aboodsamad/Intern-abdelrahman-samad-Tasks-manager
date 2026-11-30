@@ -1,10 +1,11 @@
-import { getAll, taskById, editTask, pushTask, popTask } from "../services/tasks.service.js";
+import { listTasks, taskById, editTask, pushTask, popTask } from "../services/tasks.service.js";
 import { checkId } from "../middleware/checkTaskAttributes.js";
 
 
 //getAll() 
-export function getAllTasks(req, res) {
-  res.json(getAll());
+export async function getTasks(req, res) {
+  const rows = await listTasks();
+  return res.status(200).json(rows);
 }
 
 //taskById(id)
