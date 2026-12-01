@@ -8,27 +8,32 @@ export const PRIORITIES = ["low", "medium", "high"];
 import { pool } from "../repo/db.js";
 
 export async function getTasks() {
-  const result = await pool.query("SELECT * FROM TASKS");
-  return result.rows;
+  const {rows}= await pool.query("SELECT * FROM TASKS");
+  return rows[0];
 }
 
 export async function getTaskById(id) {
-  const result = await pool.query("SELECT * FROM TASKS WHERE id = $1", [id]);
-  return result.rows;
+  const {rows}= await pool.query("SELECT * FROM TASKS WHERE id = $1", [id]);
+  return rows[0];
 }
 
 export async function editTask(id, title, status, priority) {
-  const task = await pool.query(
+  const {rows}= await pool.query(
     "UPDATE tasks SET title = $1, status = $2, priority = $3 WHERE id = $4 RETURNING *",
     [title, status, priority, id],
   );
-  return task.rows;
+  return rows[0];
 }
 
 export async function addTask(title, status, priority) {
-  const task = await pool.query(
+  const {rows}= await pool.query(
     "INSERT INTO TASKS (title, status, priority) VALUES ($1,$2,$3) RETURNING *",
     [title, status, priority],
   );
-  return task.rows;
+  return rows[0];
+}
+
+export async function deleteTask(id){
+  const {rows}= await pool.query("DELETE FROM TASKS WHERE ID = ($1) RETURNING *", [id]);
+  return rows[0];
 }

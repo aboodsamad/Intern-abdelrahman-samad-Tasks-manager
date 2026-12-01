@@ -28,9 +28,9 @@ export async function addTask(req, res) {
   return res.status(201).json(task);
 }
 
-export function delteTask(req, res) {
+export async function delteTask(req, res) {
   const id = req.id;
-  const deleted = service.deleteTask(id);
+  const deleted = await service.deleteTask(id);
   if (!deleted) return res.status(404).json({ error: " task not found" });
-  return res.status(200).json({ message: "task has been delted succesfully " });
+  return res.status(200).json({ message: "task has been deleted succesfully " });
 }
