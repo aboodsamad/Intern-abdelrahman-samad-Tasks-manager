@@ -1,6 +1,5 @@
 import express from "express";
 import router from "./routes/task.routes.js";
-import {pool} from "./repo/db.js"
 
 const app = express();
 const Port = process.env.PORT || 3000;
