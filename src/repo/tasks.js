@@ -1,11 +1,7 @@
-export const tasks = [
-  { id: 1, title: "workout", status: "todo", priority: "low" },
-  { id: 2, title: "running", status: "in-progress", priority: "medium" },
-];
-export const STATUSES = ["todo", "in-progress", "done"];
-export const PRIORITIES = ["low", "medium", "high"];
+import pg  from "pg";
 
-import { pool } from "../repo/db.js";
+export const pool = new pg.Pool({connectionString : process.env.DATABASE_URL});
+
 
 export async function getTasks() {
   const {rows}= await pool.query("SELECT * FROM TASKS");
@@ -37,3 +33,10 @@ export async function deleteTask(id){
   const {rows}= await pool.query("DELETE FROM TASKS WHERE ID = ($1) RETURNING *", [id]);
   return rows[0];
 }
+
+// export const tasks = [
+//   { id: 1, title: "workout", status: "todo", priority: "low" },
+//   { id: 2, title: "running", status: "in-progress", priority: "medium" },
+// ];
+export const STATUSES = ["todo", "in-progress", "done"];
+export const PRIORITIES = ["low", "medium", "high"];

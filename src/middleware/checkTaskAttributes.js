@@ -1,4 +1,4 @@
-import { PRIORITIES, STATUSES, tasks } from "../repo/tasks.js";
+import { PRIORITIES, STATUSES } from "../repo/tasks.js";
 
 export function checkId(req, res, next) {
   const id = Number(req.params.id);
