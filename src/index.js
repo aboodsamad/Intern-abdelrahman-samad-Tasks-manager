@@ -12,11 +12,14 @@ app.use((req, res) => {
   res.status(404).json({error : "Route Not Found"});
 });
 
-app.use((err, req, res, next) => {
-  if (err.type === "entity.parse.failed") {
-    return res.status(400).json({ message: "Invalid JSON body" });
+app.use((err , req , res , next) =>{
+  if(err.type === "entity.parse.failed"){
+    return res.status(400).jason({error : "Invalid JSON body"});
   }
-  const status = err.statusCode || 500;
-  res.status(status).json({ message: err.message || "Server error" });
-});
+  if (err.statusCode){
+    return res.status(err.statusCode).json({error : err.message});
+  }
+  console.log(err);
+  res.status(500).json({error : "Server error"});
+})
 app.listen(Port, () => console.log(`Running on http://localhost:${Port}`));

@@ -1,4 +1,4 @@
-import express, { Router } from "express";
+import express from "express";
 import { getTasks, getTaskById,editTask, addTask,delteTask } from "../controllers/tasks.controller.js";
 import { checkAtt, checkId } from "../middleware/checkTaskAttributes.js";
 

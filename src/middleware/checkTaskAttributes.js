@@ -1,8 +1,9 @@
-import { PRIORITIES, STATUSES } from "../repo/tasks.js";
+import { PRIORITIES, STATUSES } from "../utils/constants.js";
 
 export function checkId(req, res, next) {
   const id = Number(req.params.id);
-  if (!id || id <= 0) return res.status(400).json({ message: "Invalid id" });
+  if (!Number.isInteger(id) || id <= 0)
+    return res.status(400).json({ error: "Invalid id" });
   req.id = id;
   next();
 }
@@ -13,10 +14,10 @@ export function checkAtt(req, res, next) {
   if (badTitle)
     return res
       .status(400)
-      .json({ message: "Title must be a non-empty string" });
+      .json({ error: "Title must be a non-empty string" });
   if (!STATUSES.includes(status))
-    return res.status(400).json({ message: "Invalid status" });
+    return res.status(400).json({ error: "Invalid status" });
   if (!PRIORITIES.includes(priority))
-    return res.status(400).json({ message: "Invalid priority" });
+    return res.status(400).json({ error: "Invalid priority" });
   next();
 }

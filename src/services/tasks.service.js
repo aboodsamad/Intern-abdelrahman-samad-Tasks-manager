@@ -1,4 +1,4 @@
-import * as repo from "../repo/tasks.js";
+import * as repo from "../repo/tasks.repo.js";
 
 export async function getTasks() {
   const tasks = await repo.getTasks();

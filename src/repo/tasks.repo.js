@@ -1,11 +1,8 @@
-import pg  from "pg";
-
-export const pool = new pg.Pool({connectionString : process.env.DATABASE_URL});
-
+import { pool } from "./db.js";
 
 export async function getTasks() {
   const {rows}= await pool.query("SELECT * FROM TASKS");
-  return rows[0];
+  return rows;
 }
 
 export async function getTaskById(id) {
@@ -33,10 +30,3 @@ export async function deleteTask(id){
   const {rows}= await pool.query("DELETE FROM TASKS WHERE ID = ($1) RETURNING *", [id]);
   return rows[0];
 }
-
-// export const tasks = [
-//   { id: 1, title: "workout", status: "todo", priority: "low" },
-//   { id: 2, title: "running", status: "in-progress", priority: "medium" },
-// ];
-export const STATUSES = ["todo", "in-progress", "done"];
-export const PRIORITIES = ["low", "medium", "high"];
