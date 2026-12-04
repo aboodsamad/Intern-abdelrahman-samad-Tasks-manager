@@ -1,5 +1,4 @@
 Task Management API 
-
 A REST I built with Node.js, Express and PostgreSql. You can get, edit , add and delete tasks and each task has a title, status and priority. project structure (routes, controllers, services, repo), validation and error handling. The tasks are stored in a PostgreSQL database, so they stay after the server restarts.
 
 Endpoints
