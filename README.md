@@ -13,8 +13,7 @@ Features
 
 Each task had a title, a status(todo, in-progres, done) and a priority(low, medium, high). Validate the id and the request body. Returns an message with the rights status code if the id is invalid, the title is empty, the stastus or priority is not allowed, or the task is not found. All errors are handled in one place. The code is split into routes, middleware, controllers, services, utils and repo folder for the SQL.
 
-Built with 
-
+Built with
 Node.js, Express and PostgreSQL(using the pg library).
 
 Installation 
